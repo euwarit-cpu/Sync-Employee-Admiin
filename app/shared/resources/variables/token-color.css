@@ -1,0 +1,69 @@
+@theme {
+	/* Collection: token */
+
+	/* color */
+	/* --vc-color-<prop>-<?mode> */
+	--vc-color-background-brand: var(--vc-palette-primary-blue);
+	--vc-color-background-brand-sublest: var(--vc-palette-primary-blue-50);
+	--vc-color-background-brand-sublest-hovered: var(--vc-palette-primary-blue-75);
+	--vc-color-background-brand-sublest-pressed: var(--vc-palette-primary-blue-100);
+	--vc-color-background-brand-bold: var(--vc-palette-primary-blue-700);
+	--vc-color-background-brand-bold-hovered: var(--vc-palette-primary-blue-800);
+	--vc-color-background-brand-bold-pressed: var(--vc-palette-primary-blue-900);
+	--vc-color-background-error: var(--vc-palette-error-50);
+	--vc-color-background-error-hovered: var(--vc-palette-error-200);
+	--vc-color-background-error-pressed: var(--vc-palette-error-300);
+	--vc-color-background-warning: var(--vc-palette-warning-50);
+	--vc-color-background-warning-hovered: var(--vc-palette-warning-200);
+	--vc-color-background-warning-pressed: var(--vc-palette-warning-300);
+	--vc-color-background-success: var(--vc-palette-success-50);
+	--vc-color-background-success-hovered: var(--vc-palette-success-200);
+	--vc-color-background-success-pressed: var(--vc-palette-success-300);
+	--vc-color-background-info: var(--vc-palette-info-50);
+	--vc-color-background-info-hovered: var(--vc-palette-info-200);
+	--vc-color-background-info-pressed: var(--vc-palette-info-300);
+	--vc-color-background-primary: var(--vc-palette-white);
+	--vc-color-background-hovered: var(--vc-palette-tertiary-neutral-50);
+	--vc-color-background-selected: var(--vc-palette-primary-blue-blue-50);
+	--vc-color-background-subtle: var(--vc-palette-tertiary-neutral-200);
+	--vc-color-background-inverse: var(--vc-palette-tertiary-neutral-900);
+	--vc-color-background-disable: var(--vc-palette-tertiary-neutral-200);
+	--vc-color-background-tooltip: var(--vc-palette-tertiary-neutral-100);
+
+	--vc-color-border: var(--vc-palette-tertiary-neutral-300);
+	--vc-color-border-bold: var(--vc-palette-tertiary-neutral-600);
+	--vc-color-border-inverse: var(--vc-palette-white);
+	--vc-color-border-disabled: var(--vc-palette-tertiary-neutral-300);
+	--vc-color-border-brand: var(--vc-palette-primary-blue);
+	--vc-color-border-brand-hovered: var(--vc-palette-primary-blue-550);
+	--vc-color-border-selected: var(--vc-palette-primary-blue-700);
+	--vc-color-border-error: var(--vc-palette-error-500);
+	--vc-color-border-warning: var(--vc-palette-warning-500);
+	--vc-color-border-success: var(--vc-palette-success-500);
+	--vc-color-border-info: var(--vc-palette-info-500);
+
+	--vc-color-surface: var(--vc-palette-white);
+	--vc-color-surface-hovered: var(--vc-palette-tertiary-neutral-200);
+	--vc-color-surface-pressed: var(--vc-palette-tertiary-neutral-300);
+	--vc-color-surface-overlay: var(--vc-palette-white);
+	--vc-color-surface-selected: var(--vc-palette-primary-blue-blue-50);
+	--vc-color-surface-overlay-hovered: var(--vc-palette-tertiary-neutral-200);
+	--vc-color-surface-overlay-pressed: var(--vc-palette-tertiary-neutral-300);
+	--vc-color-surface-overlay-selected: var(--vc-palette-primary-blue-50);
+
+	/* --vc-color-<comp>-<?prop>-<?mode> */
+	--vc-color-button-disable: var(--vc-palette-tertiary-neutral-200);
+	--vc-color-button-inactive: var(--vc-palette-tertiary-neutral-400);
+	--vc-color-button-primary: var(--vc-palette-primary-blue);
+	--vc-color-button-primary-hovered: var(--vc-palette-primary-blue-600);
+	--vc-color-button-primary-active: var(--vc-palette-primary-blue-700);
+	--vc-color-button-secondary: var(--vc-palette-secondary-blue);
+	--vc-color-button-secondary-hovered: var(--vc-palette-secondary-blue-600);
+	--vc-color-button-secondary-active: var(--vc-palette-secondary-blue-700);
+	--vc-color-button-error: var(--vc-palette-error);
+	--vc-color-button-error-hovered: var(--vc-palette-error-600);
+	--vc-color-button-error-active: var(--vc-palette-error-700);
+	--vc-color-button-success: var(--vc-palette-success);
+	--vc-color-button-success-hovered: var(--vc-palette-success-600);
+	--vc-color-button-success-active: var(--vc-palette-success-700);
+}

@@ -1,0 +1,39 @@
+@layer base {
+	:root,
+	[data-theme] {
+		color: var(--vc-text);
+	}
+
+	/* Headline */
+	h1 {
+		@apply vc-typography-headline-h1;
+	}
+
+	h2 {
+		@apply vc-typography-headline-h2;
+	}
+
+	h3 {
+		@apply vc-typography-headline-h3;
+	}
+
+	h4 {
+		@apply vc-typography-headline-h4;
+	}
+
+	a {
+		@apply vc-typography-text-link;
+		color: var(--vc-color-text-link);
+
+		@variant hover {
+			color: var(--vc-color-text-link-hovered);
+			text-decoration: underline;
+		}
+
+		@variant focus-visible {
+			outline: 4px solid --alpha(var(--vc-color-text-link) / 30%);
+			border-radius: var(--vc-radius-s);
+			text-decoration: underline;
+		}
+	}
+}

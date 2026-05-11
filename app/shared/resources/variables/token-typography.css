@@ -1,0 +1,167 @@
+@theme {
+	/* Collection: token */
+	/* Typography */
+
+	/* font */
+	/* --vc-font-<family-type>-<?variant> */
+	--vc-font-sans: "Montserrat";
+	--vc-font-serif: "Times New Roman", serif;
+	--vc-font-mono: "Courier New", monospace;
+
+	/* font properties */
+
+	/* headline */
+
+	--vc-font-size-headline-h1: 36px;
+	--vc-font-weight-headline-h1: 600;
+	--vc-font-style-headline-h1: normal;
+	--vc-font-lineheight-headline-h1: 54px;
+
+	--vc-font-size-headline-h2: 24px;
+	--vc-font-weight-headline-h2: 600;
+	--vc-font-style-headline-h2: normal;
+	--vc-font-lineheight-headline-h2: 40px;
+
+	--vc-font-size-headline-h3: 20px;
+	--vc-font-weight-headline-h3: 600;
+	--vc-font-style-headline-h3: normal;
+	--vc-font-lineheight-headline-h3: 30px;
+
+	--vc-font-size-headline-h4: 16px;
+	--vc-font-weight-headline-h4: 600;
+	--vc-font-style-headline-h4: normal;
+	--vc-font-lineheight-headline-h4: 21px;
+
+	/* subtitle */
+
+	--vc-font-size-subtitle-l: 20px;
+	--vc-font-weight-subtitle-l: 500;
+	--vc-font-style-subtitle-l: normal;
+	--vc-font-lineheight-subtitle-l: 30px;
+
+	--vc-font-size-subtitle-m: 16px;
+	--vc-font-weight-subtitle-m: 500;
+	--vc-font-style-subtitle-m: normal;
+	--vc-font-lineheight-subtitle-m: 24px;
+
+	--vc-font-size-subtitle-s: 14px;
+	--vc-font-weight-subtitle-s: 500;
+	--vc-font-style-subtitle-s: normal;
+	--vc-font-lineheight-subtitle-s: 22px;
+
+	--vc-font-size-subtitle-xs: 12px;
+	--vc-font-weight-subtitle-xs: 500;
+	--vc-font-style-subtitle-xs: normal;
+	--vc-font-lineheight-subtitle-xs: 18px;
+
+	/* body */
+
+	--vc-font-size-body-l: 16px;
+	--vc-font-weight-body-l: 400;
+	--vc-font-style-body-l: normal;
+	--vc-font-lineheight-body-l: 24px;
+
+	--vc-font-size-body-m: 14px;
+	--vc-font-weight-body-m: 400;
+	--vc-font-style-body-m: normal;
+	--vc-font-lineheight-body-m: 20px;
+
+	--vc-font-size-body-s: 12px;
+	--vc-font-weight-body-s: 400;
+	--vc-font-style-body-s: normal;
+	--vc-font-lineheight-body-s: 18px;
+
+	--vc-font-size-body-xs: 10px;
+	--vc-font-weight-body-xs: 400;
+	--vc-font-style-body-xs: normal;
+	--vc-font-lineheight-body-xs: 16px;
+
+	/* button */
+
+	--vc-font-size-button-l: 18px;
+	--vc-font-weight-button-l: 400;
+	--vc-font-style-button-l: normal;
+	--vc-font-lineheight-button-l: 28px;
+
+	--vc-font-size-button-m: 16px;
+	--vc-font-weight-button-m: 400;
+	--vc-font-style-button-m: normal;
+	--vc-font-lineheight-button-m: 24px;
+
+	--vc-font-size-button-s: 14px;
+	--vc-font-weight-button-s: 400;
+	--vc-font-style-button-s: normal;
+	--vc-font-lineheight-button-s: 20px;
+
+	--vc-font-size-button-xs: 12px;
+	--vc-font-weight-button-xs: 400;
+	--vc-font-style-button-xs: normal;
+	--vc-font-lineheight-button-xs: 16px;
+
+	/* text-link */
+
+	--vc-font-size-text-link: 16px;
+	--vc-font-weight-text-link: 400;
+	--vc-font-style-text-link: normal;
+	--vc-font-lineheight-text-link: 24px;
+
+	/* label */
+
+	--vc-font-size-label-large: 14px;
+	--vc-font-weight-label-large: 400;
+	--vc-font-style-label-large: normal;
+	--vc-font-lineheight-label-large: 18px;
+
+	--vc-font-size-label-medium: 12px;
+	--vc-font-weight-label-medium: 400;
+	--vc-font-style-label-medium: normal;
+	--vc-font-lineheight-label-medium: 16px;
+
+	--vc-font-size-label-small: 10px;
+	--vc-font-weight-label-small: 400;
+	--vc-font-style-label-small: normal;
+	--vc-font-lineheight-label-small: 14px;
+
+	/* label mobile */
+
+	--vc-font-size-label-large-mobile: 12px;
+	--vc-font-weight-label-large-mobile: 400;
+	--vc-font-style-label-large-mobile: normal;
+	--vc-font-lineheight-label-large-mobile: 16px;
+
+	--vc-font-size-label-medium-mobile: 10px;
+	--vc-font-weight-label-medium-mobile: 400;
+	--vc-font-style-label-medium-mobile: normal;
+	--vc-font-lineheight-label-medium-mobile: 15px;
+
+	--vc-font-size-label-small-mobile: 9px;
+	--vc-font-weight-label-small-mobile: 400;
+	--vc-font-style-label-small-mobile: normal;
+	--vc-font-lineheight-label-small-mobile: 14px;
+
+	/* text-color */
+	/* --vc-text-<prop>-<?mode> */
+	--vc-text: var(--vc-palette-tertiary-neutral-950);
+	--vc-text-white: var(--vc-palette-white);
+	--vc-text-black: var(--vc-palette-black);
+	--vc-text-subtle: var(--vc-palette-tertiary-neutral-700);
+	--vc-text-subtlest: var(--vc-palette-tertiary-neutral-400);
+	--vc-text-disabled: var(--vc-palette-tertiary-neutral-400);
+	--vc-text-inverse: var(--vc-palette-white);
+	--vc-text-inverse-disabled: var(--vc-palette-tertiary-neutral-500);
+	--vc-text-helper: var(--vc-palette-tertiary-neutral-600);
+	--vc-text-brand: var(--vc-palette-primary-blue-500);
+	--vc-text-hovered: var(--vc-palette-primary-blue-550);
+	--vc-text-selected: var(--vc-palette-primary-blue-700);
+	--vc-text-link-primary: var(--vc-palette-primary-blue-500);
+	--vc-text-link-primary-hovered: var(--vc-palette-primary-blue-550);
+	--vc-text-link-secondary: var(--vc-palette-primary-blue-700);
+	--vc-text-link-inverse: var(--vc-palette-primary-blue-400);
+	--vc-text-link-visited: var(--vc-palette-tertiary-violet-600);
+	--vc-text-error: var(--vc-palette-error-600);
+	--vc-text-error-hovered: var(--vc-palette-error-700);
+	--vc-text-error-pressed: var(--vc-palette-error-800);
+	--vc-text-warning: var(--vc-palette-warning-700);
+	--vc-text-success: var(--vc-palette-success-700);
+	--vc-text-info: var(--vc-palette-info-700);
+}

@@ -1,0 +1,21 @@
+pre-commit:
+  parallel: true
+  commands:
+    check:
+      stage_fixed: true
+      glob: "**/*.{js,jsx,ts,tsx}"
+      run: pnpm run check:fix {staged_files}
+    typecheck:
+      run: pnpm run typecheck
+
+pre-push:
+  parallel: true
+  commands:
+    test:
+      run: pnpm run test
+
+commit-msg:
+  parallel: true
+  commands:
+    validate_commit:
+      run: node ./git_hook/commit_msg.js

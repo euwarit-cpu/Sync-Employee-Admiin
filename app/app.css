@@ -1,0 +1,10 @@
+/* @layer base; */
+@layer reset, antd;
+
+@import url(antd/dist/reset.css) layer(reset);
+
+@import "./shared/resources/fonts/montserrat.font.css";
+
+@import "./shared/resources/vc-std-tailwindcss.css";
+@import "tailwindcss";
+@import "./shared/resources/themes/default.css";

@@ -1,0 +1,200 @@
+@layer components {
+	.vc-pagination {
+		--vc-pagination-text: var(--vc-text, var(--vc-color-text-primary, #111111));
+		--vc-pagination-text-subtle: var(--vc-text-subtle, var(--vc-color-text-secondary, #666666));
+		--vc-pagination-button-bg: transparent;
+		--vc-pagination-button-hover-bg: var(--vc-color-background-hovered, #f5f5f5);
+		--vc-pagination-button-active-bg: var(--vc-color-button-primary, #003a66);
+		--vc-pagination-button-active-text: var(--vc-text-white, #ffffff);
+		--vc-pagination-border: var(--vc-color-border, #d9d9d9);
+		--vc-pagination-focus: var(--vc-color-border-brand, #006fbf);
+		--vc-pagination-radius: var(--vc-radius-sm, 4px);
+
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		width: 100%;
+		color: var(--vc-pagination-text);
+		font: var(--vc-font-body-s, inherit);
+	}
+
+	.vc-pagination__pages,
+	.vc-pagination__meta,
+	.vc-pagination__page-size {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.vc-pagination__pages {
+		gap: 0.5rem;
+	}
+
+	.vc-pagination__meta {
+		justify-content: flex-end;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+
+	.vc-pagination__page-size {
+		gap: 0.375rem;
+		white-space: nowrap;
+	}
+
+	.vc-pagination__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.25rem;
+		height: 1.25rem;
+		padding: 0 0.375rem;
+		border: 0;
+		border-radius: var(--vc-pagination-radius);
+		background: var(--vc-pagination-button-bg);
+		color: var(--vc-pagination-text);
+		font: var(--vc-font-label-medium, inherit);
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease,
+			opacity 0.2s ease;
+	}
+
+	.vc-pagination__button:hover:not(:disabled, .vc-pagination__button--active) {
+		background: var(--vc-pagination-button-hover-bg);
+	}
+
+	.vc-pagination__button:focus-visible,
+	.vc-pagination__select:focus-visible {
+		outline: 2px solid var(--vc-pagination-focus);
+		outline-offset: 2px;
+	}
+
+	.vc-pagination__button:disabled {
+		color: var(--vc-pagination-text-subtle);
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
+	.vc-pagination__button--icon {
+		min-width: 1.25rem;
+		padding: 0;
+	}
+
+	.vc-pagination__button--active {
+		background: var(--vc-pagination-button-active-bg);
+		color: var(--vc-pagination-button-active-text);
+		font-weight: 600;
+	}
+
+	.vc-pagination__icon {
+		width: 0.875rem;
+		height: 0.875rem;
+		stroke-width: 2;
+	}
+
+	.vc-pagination__ellipsis {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.25rem;
+		height: 1.25rem;
+		color: var(--vc-pagination-text);
+		font: var(--vc-font-label-medium, inherit);
+		line-height: 1;
+	}
+
+	.vc-pagination__label,
+	.vc-pagination__total {
+		color: var(--vc-pagination-text-subtle);
+	}
+
+	.vc-pagination__select {
+		min-width: 3rem;
+		height: 1.75rem;
+		padding: 0 1.5rem 0 0.5rem;
+		border: 1px solid var(--vc-pagination-border);
+		border-radius: var(--vc-pagination-radius);
+		background-color: var(--vc-color-surface, #ffffff);
+		color: var(--vc-pagination-text);
+		font: var(--vc-font-body-s, inherit);
+		cursor: pointer;
+	}
+
+	.vc-pagination__select:disabled {
+		cursor: not-allowed;
+		opacity: 0.55;
+	}
+
+	.vc-pagination--disabled {
+		opacity: 0.8;
+	}
+
+	@media (max-width: 640px) {
+		.vc-pagination {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.vc-pagination__meta {
+			justify-content: flex-start;
+			flex-wrap: wrap;
+		}
+	}
+
+	.vc-pagination-demo {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.vc-pagination-demo__section {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.vc-pagination-demo__title,
+	.vc-pagination-demo__subtitle {
+		margin: 0;
+		color: var(--vc-text, #111111);
+	}
+
+	.vc-pagination-demo__title {
+		font: var(--vc-font-headline-h4, inherit);
+	}
+
+	.vc-pagination-demo__subtitle {
+		font: var(--vc-font-subtitle-m, inherit);
+	}
+
+	.vc-pagination-demo__panel {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		width: 100%;
+		max-width: 48rem;
+		padding: 1.5rem;
+		border: 1px solid var(--vc-color-border, #d9d9d9);
+		border-radius: var(--vc-radius-md, 8px);
+		background: var(--vc-color-surface, #ffffff);
+	}
+
+	.vc-pagination-demo__rows {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+		gap: 0.5rem;
+	}
+
+	.vc-pagination-demo__row {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2rem;
+		border: 1px solid var(--vc-color-border, #d9d9d9);
+		border-radius: var(--vc-radius-sm, 4px);
+		color: var(--vc-text-subtle, #666666);
+		font: var(--vc-font-label-medium, inherit);
+	}
+}

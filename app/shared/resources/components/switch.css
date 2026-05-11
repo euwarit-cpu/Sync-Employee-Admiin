@@ -1,0 +1,95 @@
+@layer components {
+	.vc-switch {
+		--vc-switch-width: 2.25rem;
+		--vc-switch-height: 1.25rem;
+		--vc-switch-thumb-size: 1rem;
+		--vc-switch-thumb-offset: 0.125rem;
+		--vc-switch-thumb-translate: 1rem;
+
+		@apply relative inline-flex shrink-0 select-none align-middle;
+		width: var(--vc-switch-width);
+		height: var(--vc-switch-height);
+	}
+
+	.vc-switch--sm {
+		--vc-switch-width: 1.75rem;
+		--vc-switch-height: 1rem;
+		--vc-switch-thumb-size: 0.75rem;
+		--vc-switch-thumb-offset: 0.125rem;
+		--vc-switch-thumb-translate: 0.75rem;
+	}
+
+	.vc-switch--md {
+		--vc-switch-width: 2.25rem;
+		--vc-switch-height: 1.25rem;
+		--vc-switch-thumb-size: 1rem;
+		--vc-switch-thumb-offset: 0.125rem;
+		--vc-switch-thumb-translate: 1rem;
+	}
+
+	.vc-switch--lg {
+		--vc-switch-width: 2.75rem;
+		--vc-switch-height: 1.5rem;
+		--vc-switch-thumb-size: 1.25rem;
+		--vc-switch-thumb-offset: 0.125rem;
+		--vc-switch-thumb-translate: 1.25rem;
+	}
+
+	.vc-switch:not(.vc-switch--disabled) {
+		@apply cursor-pointer;
+	}
+
+	.vc-switch--disabled {
+		@apply cursor-not-allowed;
+	}
+
+	.vc-switch__input {
+		@apply sr-only;
+	}
+
+	.vc-switch__track {
+		@apply relative block h-full w-full rounded-full;
+		transition-property: all;
+		transition-duration: 200ms;
+		transition-timing-function: ease-in-out;
+		background-color: var(--vc-color-switch-track-off);
+	}
+
+	.vc-switch__thumb {
+		@apply absolute top-1/2 rounded-full shadow-sm;
+		transition-property: transform;
+		transition-duration: 200ms;
+		transition-timing-function: ease-in-out;
+		width: var(--vc-switch-thumb-size);
+		height: var(--vc-switch-thumb-size);
+		left: var(--vc-switch-thumb-offset);
+		transform: translate(0, -50%);
+		background-color: var(--vc-color-switch-thumb);
+	}
+
+	.vc-switch__input:checked + .vc-switch__track {
+		background-color: var(--vc-color-switch-track-on);
+	}
+
+	.vc-switch__input:checked + .vc-switch__track .vc-switch__thumb {
+		transform: translate(var(--vc-switch-thumb-translate), -50%);
+	}
+
+	.vc-switch__input:focus-visible + .vc-switch__track {
+		box-shadow:
+			0 0 0 2px var(--vc-color-switch-focus-ring),
+			0 0 0 4px var(--vc-color-switch-focus-ring-offset);
+	}
+
+	.vc-switch__input:disabled + .vc-switch__track {
+		background-color: var(--vc-color-switch-track-off-disabled);
+	}
+
+	.vc-switch__input:disabled:checked + .vc-switch__track {
+		background-color: var(--vc-color-switch-track-on-disabled);
+	}
+
+	.vc-switch__input:disabled + .vc-switch__track .vc-switch__thumb {
+		@apply shadow-none;
+	}
+}

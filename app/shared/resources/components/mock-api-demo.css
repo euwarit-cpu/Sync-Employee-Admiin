@@ -1,0 +1,203 @@
+@layer components {
+	.vc-mock-api-demo {
+		display: grid;
+		gap: var(--vc-space-l-500, 40px);
+		max-width: 1120px;
+		padding: var(--vc-space-m-300, 24px);
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-mock-api-demo__section,
+	.vc-mock-api-demo__heading {
+		display: grid;
+		gap: var(--vc-space-m-200, 16px);
+	}
+
+	.vc-mock-api-demo__header,
+	.vc-mock-api-demo__panel-head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--vc-space-m-200, 16px);
+	}
+
+	.vc-mock-api-demo__title,
+	.vc-mock-api-demo__subtitle,
+	.vc-mock-api-demo__description,
+	.vc-mock-api-demo__caption {
+		margin: 0;
+	}
+
+	.vc-mock-api-demo__title {
+		font: var(--vc-font-headline-h4, inherit);
+		font-weight: 600;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-mock-api-demo__subtitle {
+		font: var(--vc-font-subtitle-s, inherit);
+		font-weight: 600;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-mock-api-demo__description,
+	.vc-mock-api-demo__caption {
+		max-width: 680px;
+		font: var(--vc-font-body-s, inherit);
+		color: var(--vc-text-subtle, #4b5563);
+	}
+
+	.vc-mock-api-demo__controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--vc-space-s-100, 8px);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.vc-mock-api-demo__control-legend {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.vc-mock-api-demo__meta {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--vc-space-s-100, 8px);
+	}
+
+	.vc-mock-api-demo__meta-item {
+		display: grid;
+		gap: var(--vc-space-s-050, 4px);
+		min-width: 0;
+		padding: var(--vc-space-m-150, 12px);
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-xs, 4px);
+		background: var(--vc-color-surface, #ffffff);
+	}
+
+	.vc-mock-api-demo__meta-label {
+		font: var(--vc-font-label-sm, inherit);
+		color: var(--vc-text-subtlest, #6b7280);
+	}
+
+	.vc-mock-api-demo__meta-value {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font: var(--vc-font-label-md, inherit);
+		font-weight: 600;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-mock-api-demo__panel {
+		display: grid;
+		gap: var(--vc-space-m-150, 12px);
+		padding: var(--vc-space-m-200, 16px);
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-s, 8px);
+		background: var(--vc-color-surface, #ffffff);
+		box-shadow: var(--vc-shadow-sm, 0 1px 2px rgb(15 23 42 / 8%));
+	}
+
+	.vc-mock-api-demo__skeleton {
+		display: grid;
+		gap: 1px;
+		overflow: hidden;
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-xs, 4px);
+		background: var(--vc-color-border, #e5e7eb);
+	}
+
+	.vc-mock-api-demo__skeleton-row {
+		display: grid;
+		grid-template-columns: 120px minmax(160px, 1fr) minmax(160px, 1fr) 140px;
+		gap: var(--vc-space-m-150, 12px);
+		align-items: center;
+		min-height: 44px;
+		padding: 0 var(--vc-space-m-150, 12px);
+		background: var(--vc-color-surface, #ffffff);
+	}
+
+	.vc-mock-api-demo__skeleton-cell {
+		display: block;
+		width: 100%;
+		height: 12px;
+		border-radius: var(--vc-radius-xs, 4px);
+		background: linear-gradient(
+			90deg,
+			var(--vc-color-background-subtle, #f3f4f6) 0%,
+			var(--vc-color-background-hovered, #e5e7eb) 50%,
+			var(--vc-color-background-subtle, #f3f4f6) 100%
+		);
+		background-size: 200% 100%;
+		animation: vc-mock-api-demo-loading 1.1s ease-in-out infinite;
+	}
+
+	.vc-mock-api-demo__skeleton-cell--short {
+		width: 72%;
+	}
+
+	.vc-mock-api-demo__skeleton-cell--medium {
+		width: 84%;
+	}
+
+	@keyframes vc-mock-api-demo-loading {
+		0% {
+			background-position: 100% 0;
+		}
+
+		100% {
+			background-position: -100% 0;
+		}
+	}
+
+	@media (max-width: 860px) {
+		.vc-mock-api-demo__header,
+		.vc-mock-api-demo__panel-head {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		.vc-mock-api-demo__meta {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.vc-mock-api-demo__skeleton-row {
+			grid-template-columns: 96px minmax(140px, 1fr) minmax(120px, 1fr);
+		}
+
+		.vc-mock-api-demo__skeleton-cell:nth-child(4) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.vc-mock-api-demo {
+			padding: var(--vc-space-m-150, 12px);
+		}
+
+		.vc-mock-api-demo__meta {
+			grid-template-columns: 1fr;
+		}
+
+		.vc-mock-api-demo__panel {
+			padding: var(--vc-space-m-150, 12px);
+		}
+
+		.vc-mock-api-demo__skeleton-row {
+			grid-template-columns: 88px minmax(120px, 1fr);
+		}
+
+		.vc-mock-api-demo__skeleton-cell:nth-child(3) {
+			display: none;
+		}
+	}
+}

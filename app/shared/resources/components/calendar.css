@@ -1,0 +1,179 @@
+@layer components {
+	.vc-calendar {
+		--vc-calendar-cell: 32px;
+		display: grid;
+		gap: var(--vc-space-s-100, 8px);
+		width: 296px;
+		padding: var(--vc-space-m-150, 12px);
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-xs, 4px);
+		background: var(--vc-color-surface, #ffffff);
+		box-shadow: var(--vc-shadow-s, 0 3px 10px rgb(17 24 39 / 12%));
+		color: var(--vc-text, #111827);
+		font-family: var(--vc-font-sans, inherit);
+		box-sizing: border-box;
+	}
+
+	.vc-calendar__header {
+		display: grid;
+		grid-template-columns: var(--vc-calendar-cell) 1fr var(--vc-calendar-cell);
+		align-items: center;
+		min-height: var(--vc-calendar-cell);
+	}
+
+	.vc-calendar__nav,
+	.vc-calendar__heading-button,
+	.vc-calendar__day,
+	.vc-calendar__picker-item {
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		letter-spacing: 0;
+		cursor: pointer;
+	}
+
+	.vc-calendar__nav {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--vc-calendar-cell);
+		height: var(--vc-calendar-cell);
+		border-radius: var(--vc-radius-xs, 4px);
+		color: var(--vc-text-brand, #006db6);
+	}
+
+	.vc-calendar__nav svg {
+		width: 16px;
+		height: 16px;
+		stroke-width: 1.8;
+	}
+
+	.vc-calendar__nav:hover,
+	.vc-calendar__heading-button:hover,
+	.vc-calendar__day:hover,
+	.vc-calendar__picker-item:hover {
+		background: var(--vc-color-background-hovered, #f3f4f6);
+	}
+
+	.vc-calendar__nav:focus-visible,
+	.vc-calendar__heading-button:focus-visible,
+	.vc-calendar__day:focus-visible,
+	.vc-calendar__picker-item:focus-visible {
+		outline: 2px solid var(--vc-color-border-brand, #006db6);
+		outline-offset: 2px;
+	}
+
+	.vc-calendar__heading {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--vc-space-s-050, 4px);
+		min-width: 0;
+		font-size: var(--vc-font-size-body-s, 12px);
+		line-height: var(--vc-font-lineheight-body-s, 18px);
+	}
+
+	.vc-calendar__heading-button {
+		min-width: 52px;
+		height: 28px;
+		padding: 0 var(--vc-space-s-050, 4px);
+		border-radius: var(--vc-radius-xs, 4px);
+		text-align: center;
+	}
+
+	.vc-calendar__days {
+		display: grid;
+		grid-template-columns: repeat(7, var(--vc-calendar-cell));
+		justify-content: center;
+		gap: 2px;
+	}
+
+	.vc-calendar__weekday,
+	.vc-calendar__day {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--vc-calendar-cell);
+		height: var(--vc-calendar-cell);
+		font-size: var(--vc-font-size-label-medium, 12px);
+		line-height: var(--vc-font-lineheight-label-medium, 16px);
+		box-sizing: border-box;
+	}
+
+	.vc-calendar__weekday {
+		color: var(--vc-text-subtle, #4b5563);
+		font-weight: 400;
+	}
+
+	.vc-calendar__day {
+		position: relative;
+		border-radius: var(--vc-radius-xs, 4px);
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-calendar__day--outside {
+		color: var(--vc-text-disabled, #9ca3af);
+	}
+
+	.vc-calendar__day--today {
+		border: 1px solid var(--vc-color-border-brand, #006db6);
+		color: var(--vc-text-brand, #006db6);
+	}
+
+	.vc-calendar__day--selected,
+	.vc-calendar__day--range-start,
+	.vc-calendar__day--range-end {
+		background: var(--vc-color-button-primary, #006db6);
+		color: var(--vc-text-white, #ffffff);
+	}
+
+	.vc-calendar__day--in-range {
+		border-radius: 0;
+		background: var(--vc-color-background-selected, #e6f2fb);
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-calendar__day--range-start {
+		border-radius: var(--vc-radius-xs, 4px) 0 0 var(--vc-radius-xs, 4px);
+	}
+
+	.vc-calendar__day--range-end {
+		border-radius: 0 var(--vc-radius-xs, 4px) var(--vc-radius-xs, 4px) 0;
+	}
+
+	.vc-calendar__day:disabled,
+	.vc-calendar__picker-item:disabled {
+		background: transparent;
+		color: var(--vc-text-disabled, #9ca3af);
+		cursor: not-allowed;
+	}
+
+	.vc-calendar__picker-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--vc-space-m-150, 12px);
+		min-height: 204px;
+		align-items: center;
+		padding: var(--vc-space-s-050, 4px);
+	}
+
+	.vc-calendar__picker-item {
+		height: 36px;
+		border: 1px solid transparent;
+		border-radius: var(--vc-radius-xs, 4px);
+		font-size: var(--vc-font-size-body-s, 12px);
+		line-height: var(--vc-font-lineheight-body-s, 18px);
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-calendar__picker-item--selected {
+		border-color: var(--vc-color-border-brand, #006db6);
+		background: var(--vc-color-background-brand-sublest, #e6f2fb);
+		color: var(--vc-text-brand, #006db6);
+	}
+
+	.vc-calendar__picker-item--outside {
+		color: var(--vc-text-disabled, #9ca3af);
+	}
+}

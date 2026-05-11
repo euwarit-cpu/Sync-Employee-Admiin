@@ -1,0 +1,127 @@
+@layer components {
+	.vc-breadcrumb {
+		display: block;
+		width: 100%;
+	}
+
+	.vc-breadcrumb__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.vc-breadcrumb__item {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	.vc-breadcrumb__text,
+	.vc-breadcrumb__link,
+	.vc-breadcrumb__ellipsis,
+	.vc-breadcrumb__menu-item {
+		font: inherit;
+		line-height: 1.4;
+	}
+
+	.vc-breadcrumb__text,
+	.vc-breadcrumb__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	.vc-breadcrumb__link {
+		border: 0;
+		background: transparent;
+		padding: 0;
+		margin: 0;
+		color: var(--vc-color-text-link, #1677ff);
+		cursor: pointer;
+	}
+
+	.vc-breadcrumb__link:hover {
+		text-decoration: underline;
+	}
+
+	.vc-breadcrumb__text.is-current {
+		color: var(--vc-color-text-primary, #1f2937);
+		font-weight: 500;
+		cursor: default;
+	}
+
+	.vc-breadcrumb__text.is-disabled {
+		color: var(--vc-color-text-secondary, #6b7280);
+		cursor: default;
+	}
+
+	.vc-breadcrumb__separator {
+		color: var(--vc-color-text-secondary, #9ca3af);
+		user-select: none;
+	}
+
+	.vc-breadcrumb__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+	}
+
+	.vc-breadcrumb__label {
+		white-space: nowrap;
+	}
+
+	.vc-breadcrumb__ellipsis-wrap {
+		position: relative;
+	}
+
+	.vc-breadcrumb__ellipsis {
+		border: 0;
+		background: transparent;
+		padding: 0 0.25rem;
+		margin: 0;
+		color: var(--vc-color-text-primary, #1f2937);
+		cursor: pointer;
+	}
+
+	.vc-breadcrumb__menu {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		left: 0;
+		z-index: 20;
+		min-width: 12rem;
+		padding: 0.5rem 0;
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: 0.5rem;
+		background: var(--vc-color-background-primary, #ffffff);
+		box-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.12);
+	}
+
+	.vc-breadcrumb__menu-item {
+		display: block;
+		width: 100%;
+		border: 0;
+		background: transparent;
+		padding: 0.5rem 0.75rem;
+		margin: 0;
+		text-align: left;
+		color: var(--vc-color-text-link, #1677ff);
+		cursor: pointer;
+	}
+
+	.vc-breadcrumb__menu-item:hover {
+		background: var(--vc-color-background-secondary, #f8fafc);
+	}
+
+	.vc-breadcrumb__menu-item.is-disabled {
+		color: var(--vc-color-text-secondary, #9ca3af);
+		cursor: default;
+	}
+}

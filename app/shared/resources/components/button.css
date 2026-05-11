@@ -1,0 +1,331 @@
+@layer components {
+	.vc-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		min-width: var(--vc-btn-min-width);
+		height: var(--vc-btn-height);
+		padding: var(--vc-btn-padding-y) var(--vc-btn-padding-x);
+		gap: var(--vc-btn-gap);
+		border: 1px solid transparent;
+		border-radius: var(--vc-radius-xs, 4px);
+		background: var(--vc-btn-bg);
+		color: var(--vc-btn-text);
+		font-family: var(--vc-font-sans, inherit);
+		font-size: var(--vc-btn-font-size);
+		font-weight: var(--vc-btn-font-weight);
+		font-style: normal;
+		line-height: var(--vc-btn-line-height);
+		letter-spacing: 0;
+		white-space: nowrap;
+		cursor: pointer;
+		text-decoration: none;
+		box-sizing: border-box;
+		user-select: none;
+		transition:
+			background-color 0.16s ease,
+			border-color 0.16s ease,
+			color 0.16s ease,
+			box-shadow 0.16s ease;
+	}
+
+	.vc-btn__label,
+	.vc-btn__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+	}
+
+	.vc-btn__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.vc-btn__icon {
+		flex: 0 0 auto;
+		width: var(--vc-btn-icon-size);
+		height: var(--vc-btn-icon-size);
+	}
+
+	.vc-btn__icon svg {
+		width: 100%;
+		height: 100%;
+		stroke-width: 1.75;
+	}
+
+	.vc-btn--block {
+		display: flex;
+		width: 100%;
+	}
+
+	.vc-btn--xs {
+		--vc-btn-height: var(--vc-size-24, 24px);
+		--vc-btn-min-width: 72px;
+		--vc-btn-padding-y: var(--vc-padding-s-025, 2px);
+		--vc-btn-padding-x: var(--vc-space-s-100, 8px);
+		--vc-btn-gap: var(--vc-space-s-050, 4px);
+		--vc-btn-font-size: var(--vc-font-size-button-xs, 12px);
+		--vc-btn-font-weight: var(--vc-font-weight-button-xs, 600);
+		--vc-btn-line-height: var(--vc-font-lineheight-button-xs, 16px);
+		--vc-btn-icon-size: var(--vc-size-12, 12px);
+	}
+
+	.vc-btn--sm {
+		--vc-btn-height: 32px;
+		--vc-btn-min-width: 96px;
+		--vc-btn-padding-y: var(--vc-padding-s-025, 2px);
+		--vc-btn-padding-x: var(--vc-space-m-150, 12px);
+		--vc-btn-gap: var(--vc-space-s-100, 8px);
+		--vc-btn-font-size: var(--vc-font-size-button-s, 14px);
+		--vc-btn-font-weight: var(--vc-font-weight-button-s, 600);
+		--vc-btn-line-height: var(--vc-font-lineheight-button-s, 20px);
+		--vc-btn-icon-size: var(--vc-size-14, 14px);
+	}
+
+	.vc-btn--md {
+		--vc-btn-height: var(--vc-size-40, 40px);
+		--vc-btn-min-width: 112px;
+		--vc-btn-padding-y: var(--vc-padding-s-050, 4px);
+		--vc-btn-padding-x: var(--vc-space-m-200, 16px);
+		--vc-btn-gap: var(--vc-space-m-150, 12px);
+		--vc-btn-font-size: var(--vc-font-size-button-m, 16px);
+		--vc-btn-font-weight: var(--vc-font-weight-button-m, 400);
+		--vc-btn-line-height: var(--vc-font-lineheight-button-m, 24px);
+		--vc-btn-icon-size: var(--vc-size-16, 16px);
+	}
+
+	.vc-btn--lg {
+		--vc-btn-height: var(--vc-size-48, 48px);
+		--vc-btn-min-width: 136px;
+		--vc-btn-padding-y: var(--vc-padding-s-050, 4px);
+		--vc-btn-padding-x: var(--vc-space-m-200, 16px);
+		--vc-btn-gap: var(--vc-space-m-200, 16px);
+		--vc-btn-font-size: var(--vc-font-size-button-l, 18px);
+		--vc-btn-font-weight: var(--vc-font-weight-button-l, 400);
+		--vc-btn-line-height: var(--vc-font-lineheight-button-l, 28px);
+		--vc-btn-icon-size: var(--vc-size-18, 18px);
+	}
+
+	.vc-btn--primary {
+		--vc-btn-bg: var(--vc-color-button-primary, #006db6);
+		--vc-btn-border: var(--vc-color-button-primary, #006db6);
+		--vc-btn-text: var(--vc-text-white, #ffffff);
+		--vc-btn-bg-hover: var(--vc-color-button-primary-hovered, #005a9c);
+		--vc-btn-border-hover: var(--vc-color-button-primary-hovered, #005a9c);
+		--vc-btn-text-hover: var(--vc-text-white, #ffffff);
+		--vc-btn-bg-active: var(--vc-color-button-primary-active, #004f8a);
+		--vc-btn-border-active: var(--vc-color-button-primary-active, #004f8a);
+		--vc-btn-text-active: var(--vc-text-white, #ffffff);
+		--vc-btn-bg-disabled: var(--vc-color-button-disable, #e5e7eb);
+		--vc-btn-border-disabled: var(--vc-color-button-disable, #e5e7eb);
+		--vc-btn-text-disabled: var(--vc-text-disabled, #9ca3af);
+		border-color: var(--vc-btn-border);
+	}
+
+	.vc-btn--secondary {
+		--vc-btn-bg: var(--vc-color-surface, #ffffff);
+		--vc-btn-border: var(--vc-color-border-brand, #006db6);
+		--vc-btn-text: var(--vc-text-brand, #006db6);
+		--vc-btn-bg-hover: var(--vc-color-background-brand-sublest, #e6eef6);
+		--vc-btn-border-hover: var(--vc-color-border-brand-hovered, #005a9c);
+		--vc-btn-text-hover: var(--vc-text-hovered, #005a9c);
+		--vc-btn-bg-active: var(--vc-color-background-brand-sublest-pressed, #d8e8f5);
+		--vc-btn-border-active: var(--vc-color-border-selected, #004f8a);
+		--vc-btn-text-active: var(--vc-text-selected, #004f8a);
+		--vc-btn-bg-disabled: var(--vc-color-surface, #ffffff);
+		--vc-btn-border-disabled: var(--vc-color-border-disabled, #d1d5db);
+		--vc-btn-text-disabled: var(--vc-text-disabled, #9ca3af);
+		border-color: var(--vc-btn-border);
+	}
+
+	.vc-btn--tertiary {
+		--vc-btn-bg: transparent;
+		--vc-btn-border: transparent;
+		--vc-btn-text: var(--vc-text-brand, #006db6);
+		--vc-btn-bg-hover: var(--vc-color-background-brand-sublest, #e6eef6);
+		--vc-btn-border-hover: transparent;
+		--vc-btn-text-hover: var(--vc-text-hovered, #005a9c);
+		--vc-btn-bg-active: var(--vc-color-background-brand-sublest-pressed, #d8e8f5);
+		--vc-btn-border-active: transparent;
+		--vc-btn-text-active: var(--vc-text-selected, #004f8a);
+		--vc-btn-bg-disabled: transparent;
+		--vc-btn-border-disabled: transparent;
+		--vc-btn-text-disabled: var(--vc-text-disabled, #9ca3af);
+		border-color: var(--vc-btn-border);
+	}
+
+	.vc-btn:hover:not(:disabled) {
+		background: var(--vc-btn-bg-hover);
+		border-color: var(--vc-btn-border-hover);
+		color: var(--vc-btn-text-hover);
+	}
+
+	.vc-btn:active:not(:disabled),
+	.vc-btn[data-state="active"]:not(:disabled) {
+		background: var(--vc-btn-bg-active);
+		border-color: var(--vc-btn-border-active);
+		color: var(--vc-btn-text-active);
+	}
+
+	.vc-btn:focus-visible,
+	.vc-btn[data-state="focus"] {
+		outline: 0;
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--vc-color-button-primary, #006db6) 30%, transparent);
+	}
+
+	.vc-btn:disabled,
+	.vc-btn[data-state="disabled"] {
+		background: var(--vc-btn-bg-disabled);
+		border-color: var(--vc-btn-border-disabled);
+		color: var(--vc-btn-text-disabled);
+		cursor: not-allowed;
+		opacity: 1;
+	}
+
+	.vc-btn--loading {
+		cursor: progress;
+	}
+
+	.vc-button-demo {
+		display: grid;
+		gap: var(--vc-space-l-500, 40px);
+		padding: var(--vc-space-m-300, 24px);
+		max-width: 1120px;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-button-demo__section {
+		display: grid;
+		gap: var(--vc-space-m-200, 16px);
+	}
+
+	.vc-button-demo__title {
+		margin: 0;
+		font: var(--vc-font-headline-h4, inherit);
+		font-weight: 600;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-button-demo__preview,
+	.vc-button-demo__group,
+	.vc-button-demo__actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--vc-space-m-200, 16px);
+	}
+
+	.vc-button-demo__variant {
+		display: grid;
+		gap: var(--vc-space-m-150, 12px);
+		justify-items: center;
+		min-width: 180px;
+		padding: var(--vc-space-m-200, 16px);
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-s, 8px);
+		background: color-mix(
+			in srgb,
+			var(--vc-color-surface, #ffffff) 94%,
+			var(--vc-color-background-brand-sublest, #e6eef6)
+		);
+	}
+
+	.vc-button-demo__variant-label,
+	.vc-button-demo__matrix-head,
+	.vc-button-demo__matrix-row-label,
+	.vc-button-demo__status {
+		font: var(--vc-font-label-md, inherit);
+		color: var(--vc-text-subtle, #4b5563);
+	}
+
+	.vc-button-demo__variant-label,
+	.vc-button-demo__matrix-title {
+		text-transform: capitalize;
+	}
+
+	.vc-button-demo__matrix-card {
+		display: grid;
+		gap: var(--vc-space-m-150, 12px);
+		width: fit-content;
+		max-width: 100%;
+		padding: var(--vc-space-m-200, 16px);
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-s, 8px);
+		background: var(--vc-color-surface, #ffffff);
+		box-shadow: var(--vc-shadow-sm, 0 1px 2px rgb(15 23 42 / 8%));
+	}
+
+	.vc-button-demo__matrix-card-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--vc-space-m-200, 16px);
+		padding-bottom: var(--vc-space-s-100, 8px);
+		border-bottom: 1px solid var(--vc-color-border, #e5e7eb);
+	}
+
+	.vc-button-demo__matrix-title {
+		font: var(--vc-font-subtitle-s, inherit);
+		font-weight: 600;
+		color: var(--vc-text, #111827);
+	}
+
+	.vc-button-demo__matrix-meta {
+		font: var(--vc-font-label-sm, inherit);
+		color: var(--vc-text-subtlest, #6b7280);
+		white-space: nowrap;
+	}
+
+	.vc-button-demo__matrix {
+		display: grid;
+		grid-template-columns: 88px repeat(4, minmax(112px, max-content));
+		align-items: center;
+		gap: 1px;
+		overflow-x: auto;
+		border: 1px solid var(--vc-color-border, #e5e7eb);
+		border-radius: var(--vc-radius-xs, 4px);
+		background: var(--vc-color-border, #e5e7eb);
+	}
+
+	.vc-button-demo__matrix-corner,
+	.vc-button-demo__matrix-head,
+	.vc-button-demo__matrix-row-label,
+	.vc-button-demo__matrix-cell {
+		min-height: 56px;
+		padding: var(--vc-space-s-100, 8px) var(--vc-space-m-150, 12px);
+		background: var(--vc-color-surface, #ffffff);
+	}
+
+	.vc-button-demo__matrix-corner,
+	.vc-button-demo__matrix-head {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		background: var(--vc-color-background-brand-sublest, #f3f8fc);
+		color: var(--vc-text, #111827);
+		text-transform: uppercase;
+	}
+
+	.vc-button-demo__matrix-row-label {
+		display: flex;
+		align-items: center;
+		font-weight: 500;
+		text-transform: capitalize;
+	}
+
+	.vc-button-demo__matrix-cell {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+	}
+
+	.vc-button-demo__panel {
+		display: grid;
+		gap: var(--vc-space-m-150, 12px);
+		max-width: 680px;
+	}
+}

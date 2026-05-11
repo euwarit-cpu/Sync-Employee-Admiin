@@ -1,0 +1,122 @@
+@theme {
+	/* Collection: token */
+
+	/* padding */
+	/* --vc-padding-<size>-<scale> */
+	--vc-padding-s-0: var(--vc-dimension-0);
+	--vc-padding-s-025: var(--vc-dimension-2);
+	--vc-padding-s-050: var(--vc-dimension-4);
+	--vc-padding-s-100: var(--vc-dimension-8);
+	--vc-padding-m-150: var(--vc-dimension-12);
+	--vc-padding-m-200: var(--vc-dimension-16);
+	--vc-padding-m-250: var(--vc-dimension-20);
+	--vc-padding-m-300: var(--vc-dimension-24);
+	--vc-padding-l-400: var(--vc-dimension-32);
+	--vc-padding-l-500: var(--vc-dimension-40);
+	--vc-padding-l-600: var(--vc-dimension-48);
+	--vc-padding-l-800: var(--vc-dimension-64);
+	--vc-padding-l-1000: var(--vc-dimension-80);
+
+	/* space */
+	/* --vc-space-<size>-<scale> */
+	--vc-space-s-0: var(--vc-dimension-0);
+	--vc-space-s-050: var(--vc-dimension-4);
+	--vc-space-s-100: var(--vc-dimension-8);
+	--vc-space-m-150: var(--vc-dimension-12);
+	--vc-space-m-200: var(--vc-dimension-16);
+	--vc-space-m-250: var(--vc-dimension-20);
+	--vc-space-m-300: var(--vc-dimension-24);
+	--vc-space-l-400: var(--vc-dimension-32);
+	--vc-space-l-500: var(--vc-dimension-40);
+	--vc-space-l-600: var(--vc-dimension-48);
+	--vc-space-l-800: var(--vc-dimension-64);
+	--vc-space-l-1000: var(--vc-dimension-80);
+	--vc-space-l-1200: var(--vc-dimension-96);
+
+	/* border */
+	/* --vc-border-<size> */
+	--vc-border-none: var(--vc-dimension-0);
+	--vc-border-sm: var(--vc-dimension-1);
+	--vc-border-md: var(--vc-dimension-1-5);
+	--vc-border-lg: var(--vc-dimension-2);
+	--vc-border-xl: var(--vc-dimension-2-5);
+	--vc-border-xxl: var(--vc-dimension-3);
+
+	/* radius */
+	/* --vc-radius-<size> */
+	--vc-radius-none: var(--vc-dimension-0);
+	--vc-radius-xs: var(--vc-dimension-4);
+	--vc-radius-s: var(--vc-dimension-8);
+	--vc-radius-m: var(--vc-dimension-12);
+	--vc-radius-l: var(--vc-dimension-24);
+	--vc-radius-xl: var(--vc-dimension-32);
+	--vc-radius-rounded: var(--vc-dimension-9999);
+
+	/* sizing */
+	/* --vc-size-<scale> */
+	--vc-size-10: var(--vc-dimension-10);
+	--vc-size-12: var(--vc-dimension-12);
+	--vc-size-14: var(--vc-dimension-14);
+	--vc-size-16: var(--vc-dimension-16);
+	--vc-size-18: var(--vc-dimension-18);
+	--vc-size-20: var(--vc-dimension-20);
+	--vc-size-22: var(--vc-dimension-22);
+	--vc-size-24: var(--vc-dimension-24);
+	--vc-size-30: var(--vc-dimension-30);
+	--vc-size-32: var(--vc-dimension-32);
+	--vc-size-36: var(--vc-dimension-32);
+	--vc-size-40: var(--vc-dimension-40);
+	--vc-size-48: var(--vc-dimension-48);
+	--vc-size-56: var(--vc-dimension-56);
+	--vc-size-64: var(--vc-dimension-64);
+
+	/* blur effects */
+	/* --vc-blur-<size> */
+	--vc-blur-xs: var(--vc-dimension-2);
+	--vc-blur-sm: var(--vc-dimension-4);
+	--vc-blur-md: var(--vc-dimension-8);
+	--vc-blur-lg: var(--vc-dimension-12);
+	--vc-blur-xl: var(--vc-dimension-16);
+
+	/* shadow effects */
+	/* --vc-shadow-<size>-<property> */
+	--vc-shadow-sm-x: var(--vc-dimension-0);
+	--vc-shadow-sm-y: var(--vc-dimension-1);
+	--vc-shadow-sm-blur: var(--blur-blur-xs);
+	--vc-shadow-sm-color: var(--color-shadow-shadow-05);
+	--vc-shadow-sm-spread: var(--vc-dimension-0);
+	--vc-shadow-base-x: var(--vc-dimension-0);
+	--vc-shadow-base-y: var(--vc-dimension-1);
+	--vc-shadow-base-blur: var(--blur-blur-sm);
+	--vc-shadow-base-color: var(--color-shadow-shadow-10);
+	--vc-shadow-md-x: var(--vc-dimension-0);
+	--vc-shadow-md-y: var(--vc-dimension-4);
+	--vc-shadow-md-blur: var(--vc-dimension-6);
+	--vc-shadow-md-color: var(--color-shadow-shadow-10);
+	--vc-shadow-md-spread: var(--vc-dimension--1);
+	--vc-shadow-lg-x: var(--vc-dimension-0);
+	--vc-shadow-xl-x: var(--vc-dimension-0);
+	--vc-shadow-xl-y: var(--vc-dimension-20);
+	--vc-shadow-xl-blur: var(--vc-dimension-24);
+	--vc-shadow-xl-spread: var(--vc-dimension--5);
+	--vc-shadow-xl-color: var(--color-shadow-shadow-10);
+	--vc-shadow-lg-y: var(--vc-dimension-10);
+	--vc-shadow-lg-blur: var(--vc-dimension-16);
+	--vc-shadow-lg-spread: var(--vc-dimension--3);
+	--vc-shadow-lg-color: var(--color-shadow-shadow-10);
+	--vc-shadow-inner-x: var(--vc-dimension-0);
+	--vc-shadow-inner-y: var(--vc-dimension-2);
+	--vc-shadow-inner-blur: var(--vc-dimension-4);
+	--vc-shadow-inner-color: var(--color-shadow-shadow-06);
+	--vc-shadow-inner-spread: var(--vc-dimension-0);
+
+	/* opacity */
+	/* --vc-opacity-<mode> */
+	--vc-opacity-disabled: var(--vc-percent-0);
+	--vc-opacity-overlay: var(--vc-percent-10);
+	--vc-opacity-subtle: var(--vc-percent-20);
+	--vc-opacity-default: var(--vc-percent-50);
+	--vc-opacity-interactive: var(--vc-percent-70);
+	--vc-opacity-hover: var(--vc-percent-90);
+	--vc-opacity-focus: var(--vc-percent-100);
+}

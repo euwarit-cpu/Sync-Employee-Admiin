@@ -1,0 +1,35 @@
+/* ==========================================================================
+  vc-std-ui — Tailwind Variable Mapping (BBVC Standard UI)
+  Purpose:
+    Maps BBVC design system variables to Tailwind custom properties and serves
+    as the place to add project-specific Tailwind CSS overrides.
+
+  How to use:
+    - Import this file into your global stylesheet (e.g., main.css or styles.css)
+      so Tailwind processing and the custom properties are available globally.
+    - Define or override the underlying --vc-font-* variables (root or theme
+      files) to change the actual fonts used by Tailwind utilities.
+    - Keep the @import "tailwindcss" line so your Tailwind build pipeline can
+      process utilities and directives in this file.
+  ========================================================================== */
+
+/* Add your custom Tailwind CSS styles here */
+
+/* @layer theme, base, components, utilities; */
+@import "tailwindcss";
+
+@import "./components";
+@import "./utilities";
+@import "./variables";
+
+@theme {
+	--default-font-family: var(--vc-font-sans);
+	--default-mono-font-family: var(--vc-font-mono);
+	--default-serif-font-family: var(--vc-font-serif);
+}
+
+@layer base {
+	body {
+		background-color: var(--vc-color-surface);
+	}
+}

@@ -1,0 +1,160 @@
+@utility vc-typography-headline-h1 {
+	font-size: var(--vc-font-size-headline-h1);
+	font-weight: var(--vc-font-weight-headline-h1);
+	font-style: var(--vc-font-style-headline-h1);
+	line-height: var(--vc-font-lineheight-headline-h1);
+}
+
+@utility vc-typography-headline-h2 {
+	font-size: var(--vc-font-size-headline-h2);
+	font-weight: var(--vc-font-weight-headline-h2);
+	font-style: var(--vc-font-style-headline-h2);
+	line-height: var(--vc-font-lineheight-headline-h2);
+}
+
+@utility vc-typography-headline-h3 {
+	font-size: var(--vc-font-size-headline-h3);
+	font-weight: var(--vc-font-weight-headline-h3);
+	font-style: var(--vc-font-style-headline-h3);
+	line-height: var(--vc-font-lineheight-headline-h3);
+}
+
+@utility vc-typography-headline-h4 {
+	font-size: var(--vc-font-size-headline-h4);
+	font-weight: var(--vc-font-weight-headline-h4);
+	font-style: var(--vc-font-style-headline-h4);
+	line-height: var(--vc-font-lineheight-headline-h4);
+}
+
+@utility vc-typography-subtitle-l {
+	font-size: var(--vc-font-size-subtitle-l);
+	font-weight: var(--vc-font-weight-subtitle-l);
+	font-style: var(--vc-font-style-subtitle-l);
+	line-height: var(--vc-font-lineheight-subtitle-l);
+}
+
+@utility vc-typography-subtitle-m {
+	font-size: var(--vc-font-size-subtitle-m);
+	font-weight: var(--vc-font-weight-subtitle-m);
+	font-style: var(--vc-font-style-subtitle-m);
+	line-height: var(--vc-font-lineheight-subtitle-m);
+}
+
+@utility vc-typography-subtitle-s {
+	font-size: var(--vc-font-size-subtitle-s);
+	font-weight: var(--vc-font-weight-subtitle-s);
+	font-style: var(--vc-font-style-subtitle-s);
+	line-height: var(--vc-font-lineheight-subtitle-s);
+}
+
+@utility vc-typography-subtitle-xs {
+	font-size: var(--vc-font-size-subtitle-xs);
+	font-weight: var(--vc-font-weight-subtitle-xs);
+	font-style: var(--vc-font-style-subtitle-xs);
+	line-height: var(--vc-font-lineheight-subtitle-xs);
+}
+
+@utility vc-typography-body-l {
+	font-size: var(--vc-font-size-body-l);
+	font-weight: var(--vc-font-weight-body-l);
+	font-style: var(--vc-font-style-body-l);
+	line-height: var(--vc-font-lineheight-body-l);
+}
+
+@utility vc-typography-body-m {
+	font-size: var(--vc-font-size-body-m);
+	font-weight: var(--vc-font-weight-body-m);
+	font-style: var(--vc-font-style-body-m);
+	line-height: var(--vc-font-lineheight-body-m);
+}
+
+@utility vc-typography-body-s {
+	font-size: var(--vc-font-size-body-s);
+	font-weight: var(--vc-font-weight-body-s);
+	font-style: var(--vc-font-style-body-s);
+	line-height: var(--vc-font-lineheight-body-s);
+}
+
+@utility vc-typography-body-xs {
+	font-size: var(--vc-font-size-body-xs);
+	font-weight: var(--vc-font-weight-body-xs);
+	font-style: var(--vc-font-style-body-xs);
+	line-height: var(--vc-font-lineheight-body-xs);
+}
+
+@utility vc-typography-button-l {
+	font-size: var(--vc-font-size-button-l);
+	font-weight: var(--vc-font-weight-button-l);
+	font-style: var(--vc-font-style-button-l);
+	line-height: var(--vc-font-lineheight-button-l);
+}
+
+@utility vc-typography-button-m {
+	font-size: var(--vc-font-size-button-m);
+	font-weight: var(--vc-font-weight-button-m);
+	font-style: var(--vc-font-style-button-m);
+	line-height: var(--vc-font-lineheight-button-m);
+}
+
+@utility vc-typography-button-s {
+	font-size: var(--vc-font-size-button-s);
+	font-weight: var(--vc-font-weight-button-s);
+	font-style: var(--vc-font-style-button-s);
+	line-height: var(--vc-font-lineheight-button-s);
+}
+
+@utility vc-typography-button-xs {
+	font-size: var(--vc-font-size-button-xs);
+	font-weight: var(--vc-font-weight-button-xs);
+	font-style: var(--vc-font-style-button-xs);
+	line-height: var(--vc-font-lineheight-button-xs);
+}
+
+@utility vc-typography-text-link {
+	font-size: var(--vc-font-size-text-link);
+	font-weight: var(--vc-font-weight-text-link);
+	font-style: var(--vc-font-style-text-link);
+	line-height: var(--vc-font-lineheight-text-link);
+}
+
+@utility vc-typography-label-large {
+	font-size: var(--vc-font-size-label-large);
+	font-weight: var(--vc-font-weight-label-large);
+	font-style: var(--vc-font-style-label-large);
+	line-height: var(--vc-font-lineheight-label-large);
+}
+
+@utility vc-typography-label-medium {
+	font-size: var(--vc-font-size-label-medium);
+	font-weight: var(--vc-font-weight-label-medium);
+	font-style: var(--vc-font-style-label-medium);
+	line-height: var(--vc-font-lineheight-label-medium);
+}
+
+@utility vc-typography-label-small {
+	font-size: var(--vc-font-size-label-small);
+	font-weight: var(--vc-font-weight-label-small);
+	font-style: var(--vc-font-style-label-small);
+	line-height: var(--vc-font-lineheight-label-small);
+}
+
+@utility vc-typography-label-large-mobile {
+	font-size: var(--vc-font-size-label-large-mobile);
+	font-weight: var(--vc-font-weight-label-large-mobile);
+	font-style: var(--vc-font-style-label-large-mobile);
+	line-height: var(--vc-font-lineheight-label-large-mobile);
+}
+
+@utility vc-typography-label-medium-mobile {
+	font-size: var(--vc-font-size-label-medium-mobile);
+	font-weight: var(--vc-font-weight-label-medium-mobile);
+	font-style: var(--vc-font-style-label-medium-mobile);
+	line-height: var(--vc-font-lineheight-label-medium-mobile);
+}
+
+@utility vc-typography-label-small-mobile {
+	font-size: var(--vc-font-size-label-small-mobile);
+	font-weight: var(--vc-font-weight-label-small-mobile);
+	font-style: var(--vc-font-style-label-small-mobile);
+	line-height: var(--vc-font-lineheight-label-small-mobile);
+}

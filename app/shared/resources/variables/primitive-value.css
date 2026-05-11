@@ -1,0 +1,57 @@
+@theme static {
+	/* Collection: _primitive */
+	/* --vc-dimension-<scale> */
+
+	/* Mode: Value */
+	--vc-dimension--5: -5px;
+	--vc-dimension--3: -3px;
+	--vc-dimension--2: -2px;
+	--vc-dimension--1: -1px;
+	--vc-dimension-0: 0px;
+	--vc-dimension-1: 1px;
+	--vc-dimension-1-5: 1.5px;
+	--vc-dimension-2: 2px;
+	--vc-dimension-2-5: 2.5px;
+	--vc-dimension-3: 3px;
+	--vc-dimension-4: 4px;
+	--vc-dimension-6: 6px;
+	--vc-dimension-8: 8px;
+	--vc-dimension-10: 10px;
+	--vc-dimension-12: 12px;
+	--vc-dimension-14: 14px;
+	--vc-dimension-16: 16px;
+	--vc-dimension-18: 18px;
+	--vc-dimension-20: 20px;
+	--vc-dimension-22: 22px;
+	--vc-dimension-24: 24px;
+	--vc-dimension-30: 30px;
+	--vc-dimension-32: 32px;
+	--vc-dimension-36: 36px;
+	--vc-dimension-40: 40px;
+	--vc-dimension-48: 48px;
+	--vc-dimension-50: 50px;
+	--vc-dimension-56: 56px;
+	--vc-dimension-64: 64px;
+	--vc-dimension-70: 70px;
+	--vc-dimension-72: 72px;
+	--vc-dimension-80: 80px;
+	--vc-dimension-90: 90px;
+	--vc-dimension-96: 96px;
+	--vc-dimension-100: 100px;
+	--vc-dimension-128: 128px;
+	--vc-dimension-160: 160px;
+	--vc-dimension-240: 240px;
+	--vc-dimension-9999: 9999px;
+
+	--vc-percent-0: 0%;
+	--vc-percent-10: 10%;
+	--vc-percent-20: 20%;
+	--vc-percent-30: 30%;
+	--vc-percent-40: 40%;
+	--vc-percent-50: 50%;
+	--vc-percent-60: 60%;
+	--vc-percent-70: 70%;
+	--vc-percent-80: 80%;
+	--vc-percent-90: 90%;
+	--vc-percent-100: 100%;
+}

@@ -83,6 +83,17 @@ export default defineConfig({
 			},
 		],
 	},
+	server: {
+		proxy: {
+			"/api": { target: "http://localhost:5035", changeOrigin: true },
+			"/SystemConfig": { target: "http://localhost:5035", changeOrigin: true },
+			"/SyncEmployeeData": { target: "http://localhost:5035", changeOrigin: true },
+			"/ConfigDataSourceSystemMappingField": { target: "http://localhost:5035", changeOrigin: true },
+			"/SyncLog": { target: "http://localhost:5035", changeOrigin: true },
+			"/AuditLog": { target: "http://localhost:5035", changeOrigin: true },
+			"/ConfigOption": { target: "http://localhost:5035", changeOrigin: true },
+		},
+	},
 	resolve: {
 		alias: {
 			"@": fileURLToPath(new URL("./app", import.meta.url)),

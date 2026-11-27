@@ -8,3 +8,4 @@
 @import "./shared/resources/vc-std-tailwindcss.css";
 @import "tailwindcss";
 @import "./shared/resources/themes/default.css";
+@import "./shared/resources/themes/relay.css";

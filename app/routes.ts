@@ -33,5 +33,7 @@ export default [
 		route("form", "./features/example-form/pages/form.page.tsx"),
 		route("feed", "./features/feed/pages/feed.page.tsx"),
 		route("post/:id", "./features/post/pages/post.page.tsx"),
+		route("admin-config", "./features/admin-config/pages/admin-config.page.tsx"),
+		route("admin/users", "./features/user-management/pages/users.page.tsx"),
 	]),
 ] satisfies RouteConfig

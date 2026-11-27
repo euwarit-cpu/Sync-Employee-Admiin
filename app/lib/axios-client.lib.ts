@@ -8,7 +8,7 @@ import { getValue } from "@/shared/utils"
 import { LocalStorageKey } from "@/types/enums"
 import { getPublicEnv } from "./arktype-env.lib"
 
-const PUBLIC_API_URI = ["/login", "/posts"]
+const PUBLIC_API_URI = ["/api/auth/v1/login", "/posts"]
 
 const apiUrl = getPublicEnv(import.meta.env).apiUrl
 
@@ -24,7 +24,8 @@ axiosClient.interceptors.request.use(async (config) => {
 	const token = getValue(LocalStorageKey.ACCESS_TOKEN)
 
 	if (token) {
-		config.headers["Authorization"] = `Bearer ${token}`
+		const tokenType = getValue(LocalStorageKey.TOKEN_TYPE) ?? "Bearer"
+		config.headers.Authorization = `${tokenType} ${token}`
 	}
 
 	return config

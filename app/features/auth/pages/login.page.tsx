@@ -1,18 +1,17 @@
-import { Button, Card } from "antd"
+import { AlertTriangle, Loader2 } from "lucide-react"
 import { Controller } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { Form, redirect, useActionData } from "react-router"
+import { Form, redirect, useActionData, useNavigation } from "react-router"
 import { getValidatedFormData, useRemixForm } from "remix-hook-form"
 import { login } from "@/features/auth/services"
-import { Input } from "@/features/ui"
-import { userContext } from "@/shared/contexts/user.context"
-import { setValue } from "@/shared/utils"
-import { decodeJwt } from "@/shared/utils/jwt"
+import { Brand } from "@/shared/components"
+import { useTheme } from "@/shared/hooks/use-theme"
+import { decodeJwt, getValue, isJwtExpired, setValue } from "@/shared/utils"
 import { LocalStorageKey } from "@/types/enums"
 import { type LoginFormData, loginResolver } from "@/types/schemas/login.schema"
 import type { Route } from "./+types/login.page"
 
-export async function clientAction({ request, context }: Route.ClientActionArgs) {
+export async function clientAction({ request }: Route.ClientActionArgs) {
 	const reqClone = request.clone()
 	const {
 		errors,
@@ -20,48 +19,42 @@ export async function clientAction({ request, context }: Route.ClientActionArgs)
 		receivedValues: defaultValues,
 	} = await getValidatedFormData<LoginFormData>(reqClone, loginResolver)
 	if (errors) {
-		// The keys "errors" and "defaultValues" are picked up automatically by useRemixForm
 		return { errors, defaultValues }
 	}
 
-	const res = await login({
-		username: data.email,
-		password: data.password,
-		name: data.name,
-	})
+	try {
+		const res = await login({
+			email: data.email,
+			password: data.password,
+		})
 
-	const { accessToken, refreshToken } = res
+		const { accessToken, refreshToken, expiresInSeconds, tokenType } = res
 
-	setValue(LocalStorageKey.ACCESS_TOKEN, accessToken)
-	setValue(LocalStorageKey.REFRESH_TOKEN, refreshToken)
+		setValue(LocalStorageKey.ACCESS_TOKEN, accessToken)
+		setValue(LocalStorageKey.REFRESH_TOKEN, refreshToken)
+		setValue(LocalStorageKey.EXPIRES_IN, String(expiresInSeconds))
+		setValue(LocalStorageKey.TOKEN_TYPE, tokenType)
 
-	const payload = decodeJwt(accessToken)
-
-	console.error("Payload:", payload)
-
-	context.set(userContext, {
-		userId: payload?.sub,
-		accessToken,
-		refreshToken,
-	})
-
-	return redirect("/feed")
+		return redirect("/admin-config")
+	} catch {
+		return { error: "Invalid email or password" }
+	}
 }
 
-// Finally, we need to export a loader function to check if the user is already
-// authenticated and redirect them to the dashboard
-export async function clientLoader({ context }: Route.LoaderArgs) {
-	const user = await (context.get as any)(userContext)
-	if (user) return redirect("/")
+export async function clientLoader() {
+	const tk = getValue(LocalStorageKey.ACCESS_TOKEN) as string
+	const decoded = decodeJwt(tk)
+	const isExpired = isJwtExpired(tk)
+	if (tk && decoded && !isExpired) return redirect("/admin-config")
 	return null
 }
 
 clientLoader.hydrate = true
 
-// First we create our UI with the form doing a POST and the inputs with
-// the names we are going to use in the strategy
 export default function LoginPage() {
 	const actionData = useActionData()
+	const submitting = useNavigation().state === "submitting"
+	const { theme } = useTheme()
 	const {
 		handleSubmit,
 		formState: { errors },
@@ -74,45 +67,64 @@ export default function LoginPage() {
 	const { t } = useTranslation()
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-gray-100">
-			<Card title="Login" className="w-[350px] shadow-md">
-				<Form onSubmit={handleSubmit} method="POST">
-					<div className="mb-4">
-						<label htmlFor="email">{t("login_email")}</label>
-						<Controller
-							name="email"
-							control={control}
-							render={({ field }) => <Input type="email" id="email" placeholder={t("login_email")} {...field} />}
-						/>
-						{errors.email && <p className="text-red-500">{errors.email.message}</p>}
-					</div>
+		<div className="rl rl-login-page" data-theme={theme}>
+			<Form className="rl-login-card" onSubmit={handleSubmit} method="POST" noValidate>
+				<Brand />
+				<h1>Sign in</h1>
+				<p className="rl-login-sub">Use your account to manage sync jobs.</p>
 
-					<div className="mb-4">
-						<label htmlFor="password">{t("login_password")}</label>
-						<Controller
-							name="password"
-							control={control}
-							render={({ field }) => (
-								<Input id="password" autoComplete="current-password" placeholder={t("login_password")} {...field} />
-							)}
-						/>
-						{errors.password && <p className="text-red-500">{errors.password.message}</p>}
+				{actionData?.error && (
+					<div className="rl-alert" role="alert">
+						<AlertTriangle size={14} />
+						{actionData.error}
 					</div>
+				)}
 
-					<div className="mb-4">
-						<label htmlFor="name">{t("login_name")}</label>
-						<Controller
-							name="name"
-							control={control}
-							render={({ field }) => <Input id="name" type="text" placeholder={t("login_name")} {...field} />}
-						/>
-					</div>
-					{actionData?.error && <p className="text-red-500">{actionData?.error}</p>}
-					<Button type="primary" htmlType="submit" block>
-						Sign In
-					</Button>
-				</Form>
-			</Card>
+				<div className="rl-field">
+					<label htmlFor="email">{t("login_email")}</label>
+					<Controller
+						name="email"
+						control={control}
+						render={({ field }) => (
+							<input
+								type="email"
+								id="email"
+								autoComplete="username"
+								placeholder={t("login_email")}
+								disabled={submitting}
+								{...field}
+								value={field.value ?? ""}
+							/>
+						)}
+					/>
+					{errors.email && <p className="rl-field-error">{errors.email.message}</p>}
+				</div>
+
+				<div className="rl-field">
+					<label htmlFor="password">{t("login_password")}</label>
+					<Controller
+						name="password"
+						control={control}
+						render={({ field }) => (
+							<input
+								id="password"
+								type="password"
+								autoComplete="current-password"
+								placeholder={t("login_password")}
+								disabled={submitting}
+								{...field}
+								value={field.value ?? ""}
+							/>
+						)}
+					/>
+					{errors.password && <p className="rl-field-error">{errors.password.message}</p>}
+				</div>
+
+				<button type="submit" className="rl-button rl-button-primary rl-login-submit" disabled={submitting}>
+					{submitting && <Loader2 size={14} className="rl-spin" />}
+					{submitting ? "Signing in…" : "Sign in"}
+				</button>
+			</Form>
 		</div>
 	)
 }

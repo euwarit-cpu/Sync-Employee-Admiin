@@ -1,5 +1,5 @@
+import { execSync } from "node:child_process"
 import fs from "node:fs"
-import path from "node:path"
 
 const BGred = "\x1b[41m"
 const reset = "\x1b[0m"
@@ -11,8 +11,9 @@ const Example1 = "2. (PROJ-123,PROJ-432,PROJ-1344):[FIX]: Some text"
 const Example2 = "3. (PROJ-123):[FIX]: Some text"
 
 function main() {
-	const rootDir = process.cwd()
-	const commitFilePath = path.join(rootDir, ".git", "COMMIT_EDITMSG")
+	// Git passes the message file as the first argument; asking git covers worktrees, where .git is a file.
+	const commitFilePath =
+		process.argv[2] ?? execSync("git rev-parse --git-path COMMIT_EDITMSG", { encoding: "utf8" }).trim()
 	const commitMessage = fs.readFileSync(commitFilePath, "utf8")
 
 	// const regExp = /^\s?(?:\((PROJ-\d+(?:,PROJ-\d+)*)\):)?\[(FIX|FEAT|WIP|NONE|CHORE|CHANGE|UPDATE|REFACTOR|DOC|ADD|TEST|STYLE)]:\s*(?:(?!(ed\b|\.$)).)+$/

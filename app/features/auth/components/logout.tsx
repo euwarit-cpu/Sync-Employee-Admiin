@@ -1,4 +1,4 @@
-import { Button } from "antd"
+import { LogOut } from "lucide-react"
 import { useCallback } from "react"
 import { useNavigate } from "react-router"
 import { useAuth } from "@/shared/providers"
@@ -16,8 +16,9 @@ export default function LogoutButton() {
 	}, [navigate, setUser])
 
 	return (
-		<Button variant="outlined" onClick={handleLogout}>
+		<button type="button" className="rl-button rl-button-ghost" onClick={handleLogout}>
+			<LogOut size={14} />
 			Log out
-		</Button>
+		</button>
 	)
 }

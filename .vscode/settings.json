@@ -46,5 +46,8 @@
 	"[css]": {
 		"editor.defaultFormatter": "vscode.css-language-features"
 	},
-	"i18n-ally.localesPaths": ["app/features/locale", "app/types/i18n"]
+	"i18n-ally.localesPaths": ["app/features/locale", "app/types/i18n"],
+	"[json]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	}
 }

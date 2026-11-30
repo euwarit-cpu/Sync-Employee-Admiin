@@ -45,3 +45,13 @@ Thumbs.db
 
 *storybook.log
 storybook-static
+
+# Logs
+*.log
+
+# Env variants
+.env.*
+!.env.example
+
+# Claude Code local settings
+.claude/settings.local.json

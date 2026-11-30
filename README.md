@@ -1,4 +1,4 @@
-# BBVC TSD React Starter Kit 🚀
+# Sync Employee Admin 🚀
 
 A modern, production-ready React starter kit built with React Router v7, TypeScript, and a comprehensive set of tools for building scalable web applications.
 
@@ -65,7 +65,7 @@ A modern, production-ready React starter kit built with React Router v7, TypeScr
 ## 📁 Project Structure
 
 ```
-BBVC-TSD-FE-React-Starter-Kit/
+sync-employee-admin/
 ├── app/                          # Application source code
 │   ├── features/                 # Feature-based modules
 │   │   ├── auth/                 # Authentication feature
@@ -121,7 +121,7 @@ BBVC-TSD-FE-React-Starter-Kit/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd BBVC-TSD-FE-React-Starter-Kit
+   cd sync-employee-admin
    ```
 
 2. **Install dependencies**
